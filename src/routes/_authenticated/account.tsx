@@ -1,5 +1,5 @@
-import { createFileRoute, Link, useServerFn } from "@tanstack/react-router";
-import { useServerFn as useStartServerFn } from "@tanstack/react-start";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_authenticated/account")({
 
 function AccountPage() {
   const { user } = useAuth();
-  const fetchWishlist = useStartServerFn(getMyWishlist);
+  const fetchWishlist = useServerFn(getMyWishlist);
   const { data, isLoading } = useQuery({
     queryKey: ["wishlist"],
     queryFn: () => fetchWishlist(),
