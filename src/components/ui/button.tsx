@@ -9,16 +9,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+        default: "bg-primary text-primary-foreground shadow-sm hover:opacity-90 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-foreground transition-all duration-200 font-medium",
+        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 active:scale-[0.98] transition-all duration-200",
         outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+          "border border-border bg-background shadow-sm hover:bg-secondary hover:text-foreground active:scale-[0.98] transition-all duration-200",
+        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:opacity-80 active:scale-[0.98] transition-all duration-200",
+        ghost: "hover:bg-secondary hover:text-foreground active:scale-[0.98] transition-all duration-200",
         link: "text-primary underline-offset-4 hover:underline",
-        drip: "bg-acid text-acid-foreground border-2 border-ink shadow-brutal-sm hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-brutal transition-all rounded-none uppercase tracking-wider font-semibold",
-        ink: "bg-ink text-bone border-2 border-ink hover:bg-acid hover:text-ink rounded-none uppercase tracking-wider font-semibold transition-colors",
-        outlineInk: "bg-transparent text-ink border-2 border-ink hover:bg-ink hover:text-bone rounded-none uppercase tracking-wider font-semibold transition-colors",
+        drip: "bg-acid text-acid-foreground hover:opacity-90 active:scale-[0.98] transition-all duration-200 uppercase tracking-wider font-semibold",
+        ink: "bg-ink text-bone hover:bg-acid hover:text-acid-foreground active:scale-[0.98] transition-all duration-200 uppercase tracking-wider font-semibold",
+        outlineInk: "bg-transparent text-ink border border-ink hover:bg-ink hover:text-bone active:scale-[0.98] transition-all duration-200 uppercase tracking-wider font-semibold",
       },
       size: {
         default: "h-9 px-4 py-2",

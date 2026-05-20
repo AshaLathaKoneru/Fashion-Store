@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { useAuth } from "@/hooks/use-auth";
+import { AccountSidebar } from "@/components/site/AccountSidebar";
 import { getMyWishlist } from "@/lib/wishlist.functions";
 import { productImage } from "@/lib/product-images";
 import { Heart } from "lucide-react";
@@ -31,15 +32,7 @@ function AccountPage() {
         </h1>
 
         <div className="mt-16 grid gap-10 md:grid-cols-[260px_1fr]">
-          <aside className="space-y-2 border-r border-ink/15 pr-6 font-mono text-xs uppercase tracking-widest">
-            <p className="text-ink/40">Profile</p>
-            <p>{user?.email}</p>
-            <div className="h-px bg-ink/15" />
-            <p className="text-ink/40">Sections</p>
-            <p>Wishlist</p>
-            <p className="text-ink/30">Orders (soon)</p>
-            <p className="text-ink/30">Fit profile (soon)</p>
-          </aside>
+          <AccountSidebar activeTab="wishlist" />
 
           <section>
             <div className="flex items-center justify-between border-b border-ink/15 pb-4">

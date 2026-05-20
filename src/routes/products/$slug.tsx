@@ -1,13 +1,14 @@
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { productImage } from "@/lib/product-images";
 import { useAuth } from "@/hooks/use-auth";
+import { useCart } from "@/hooks/use-cart";
 import { toggleWishlist } from "@/lib/wishlist.functions";
 import { Heart, ShoppingBag, Sparkles, Truck, Undo2 } from "lucide-react";
 import { toast } from "sonner";
@@ -20,6 +21,7 @@ function ProductDetail() {
   const { slug } = Route.useParams();
   const router = useRouter();
   const { user } = useAuth();
+  const { addToCart } = useCart();
   const toggleFn = useServerFn(toggleWishlist);
 
   const { data: product, isLoading } = useQuery({
@@ -39,6 +41,17 @@ function ProductDetail() {
   const [size, setSize] = useState<string | null>(null);
   const [color, setColor] = useState<string | null>(null);
   const [wishlisted, setWishlisted] = useState(false);
+
+  useEffect(() => {
+    if (product) {
+      if (product.sizes?.length > 0 && !size) {
+        setSize(product.sizes[0]);
+      }
+      if (product.colors?.length > 0 && !color) {
+        setColor(product.colors[0]);
+      }
+    }
+  }, [product, size, color]);
 
   if (isLoading || !product) {
     return (
@@ -151,7 +164,17 @@ function ProductDetail() {
                 size="xl"
                 className="flex-1"
                 onClick={() => {
-                  if (!size && product.sizes.length > 1) return toast.error("Pick a size");
+                  if (!size && product.sizes?.length > 0) return toast.error("Pick a size");
+                  if (!color && product.colors?.length > 0) return toast.error("Pick a color");
+                  addToCart({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.images[0],
+                    size,
+                    color,
+                    slug: product.slug,
+                  });
                   toast.success("Added to bag");
                 }}
               >

@@ -18,6 +18,7 @@ export const Route = createFileRoute("/products/")({
 
 function ProductsPage() {
   const [category, setCategory] = useState<string | null>(null);
+  const [gender, setGender] = useState<"all" | "men" | "girls">("all");
   const [sort, setSort] = useState<"trending" | "price-asc" | "price-desc">("trending");
 
   const { data: categories } = useQuery({
@@ -30,10 +31,15 @@ function ProductsPage() {
   });
 
   const { data: products, isLoading } = useQuery({
-    queryKey: ["products", category, sort],
+    queryKey: ["products", category, gender, sort],
     queryFn: async () => {
       let q = supabase.from("products").select("*").eq("is_active", true);
       if (category) q = q.eq("category_id", category);
+      
+      if (gender !== "all") {
+        q = q.contains("tags", [gender]);
+      }
+      
       if (sort === "price-asc") q = q.order("price", { ascending: true });
       else if (sort === "price-desc") q = q.order("price", { ascending: false });
       else q = q.order("is_trending", { ascending: false }).order("rating", { ascending: false });
@@ -65,22 +71,39 @@ function ProductsPage() {
           </select>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2 font-mono text-xs uppercase tracking-widest">
-          <button
-            onClick={() => setCategory(null)}
-            className={`border-2 border-ink px-3 py-1.5 ${!category ? "bg-ink text-bone" : ""}`}
-          >
-            All
-          </button>
-          {categories?.map((c) => (
+        {/* Filters Panel */}
+        <div className="mt-6 flex flex-col gap-4 border-b border-ink/15 pb-6">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest">
+            <span className="text-ink/40 text-[10px] mr-2">Category:</span>
             <button
-              key={c.id}
-              onClick={() => setCategory(c.id)}
-              className={`border-2 border-ink px-3 py-1.5 ${category === c.id ? "bg-ink text-bone" : ""}`}
+              onClick={() => setCategory(null)}
+              className={`border-2 border-ink px-3 py-1.5 transition-all hover:bg-ink hover:text-bone ${!category ? "bg-ink text-bone font-bold" : "bg-transparent text-ink"}`}
             >
-              {c.name}
+              All
             </button>
-          ))}
+            {categories?.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => setCategory(c.id)}
+                className={`border-2 border-ink px-3 py-1.5 transition-all hover:bg-ink hover:text-bone ${category === c.id ? "bg-ink text-bone font-bold" : "bg-transparent text-ink"}`}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest">
+            <span className="text-ink/40 text-[10px] mr-2">Gender:</span>
+            {(["all", "men", "girls"] as const).map((g) => (
+              <button
+                key={g}
+                onClick={() => setGender(g)}
+                className={`border-2 border-ink px-3 py-1.5 transition-all ${gender === g ? "bg-acid text-ink font-bold" : "bg-transparent text-ink hover:bg-muted/30"}`}
+              >
+                {g === "all" ? "All Genders" : g === "men" ? "Men" : "Girls"}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
