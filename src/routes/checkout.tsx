@@ -10,7 +10,7 @@ import { CreditCard, ShieldCheck, CheckCircle2, ArrowRight, Loader2 } from "luci
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Checkout — DRIP AI" },
+      { title: "Checkout — Fashion Store" },
       { name: "description", content: "Complete your intelligent order." },
     ],
   }),
@@ -114,7 +114,7 @@ function CheckoutPage() {
               <p className="text-[13px] mt-2" style={{ color: "var(--t-quat)" }}>Order ID: <span className="font-mono" style={{ color: "var(--t-sec)" }}>{generatedOrderId}</span></p>
             </div>
             <div className="w-full space-y-3 pt-6" style={{ borderTop: "1px solid var(--b-1)" }}>
-              {[["Shipping method","Express courier"],["Estimated arrival","24 – 48 hours"],["Amount paid",`$${total.toFixed(2)}`]].map(([label,value])=>(
+              {[["Shipping method","Express courier"],["Estimated arrival","24 – 48 hours"],["Amount paid",`₹${total.toLocaleString('en-IN')}`]].map(([label,value])=>(
                 <div key={label} className="flex justify-between font-mono text-[11px] uppercase tracking-widest">
                   <span style={{ color: "var(--t-quat)" }}>{label}</span>
                   <span style={{ color: "var(--t-sec)" }}>{value}</span>
@@ -233,7 +233,7 @@ function CheckoutPage() {
                 className="w-full flex items-center justify-center gap-3 rounded-full py-4 font-sans text-sm font-semibold transition-all hover:scale-[1.01] disabled:opacity-60 disabled:cursor-not-allowed"
                 style={{ background: "var(--ink)", color: "var(--s-base)", border: "none", cursor: isProcessing ? "not-allowed" : "pointer" }}
               >
-                {isProcessing ? (<><Loader2 className="h-4 w-4 animate-spin" /> {processingStep}</>) : (<>Pay & complete order · ${total.toFixed(2)} <ArrowRight className="h-4 w-4" /></>)}
+                {isProcessing ? (<><Loader2 className="h-4 w-4 animate-spin" /> {processingStep}</>) : (<>Pay & complete order · ₹{total.toLocaleString('en-IN')} <ArrowRight className="h-4 w-4" /></>)}
               </button>
             </form>
 
@@ -251,16 +251,16 @@ function CheckoutPage() {
                         <p className="text-[13px] font-medium truncate leading-tight" style={{ color: "var(--t-sec)" }}>{item.name}</p>
                         <p className="font-mono text-[10px] uppercase tracking-widest mt-0.5" style={{ color: "var(--t-quat)" }}>QTY: {item.quantity} · {item.size}</p>
                       </div>
-                      <p className="font-mono text-xs font-semibold flex-shrink-0" style={{ color: "var(--t-ter)" }}>${(item.price * item.quantity).toFixed(2)}</p>
+                      <p className="font-mono text-xs font-semibold flex-shrink-0" style={{ color: "var(--t-ter)" }}>₹{(item.price * 84 * item.quantity).toLocaleString('en-IN')}</p>
                     </div>
                   ))}
                 </div>
                 <div className="mt-6 pt-6 space-y-3" style={{ borderTop: "1px solid var(--b-1)" }}>
                   {[
-                    ["Subtotal", `$${subtotal.toFixed(2)}`],
-                    ...(coupon ? [["Discount (20%)", `-$${discountAmount.toFixed(2)}`]] : []),
-                    ["Shipping", shipping === 0 ? "FREE" : `$${shipping.toFixed(2)}`],
-                    ["Tax (8%)", `$${tax.toFixed(2)}`],
+                    ["Subtotal", `₹${subtotal.toLocaleString('en-IN')}`],
+                    ...(coupon ? [["Discount (20%)", `-₹${discountAmount.toLocaleString('en-IN')}`]] : []),
+                    ["Shipping", shipping === 0 ? "FREE" : `₹${shipping.toLocaleString('en-IN')}`],
+                    ["Tax (8%)", `₹${tax.toLocaleString('en-IN')}`],
                   ].map(([label, value]) => (
                     <div key={label} className="flex justify-between font-mono text-[11px] uppercase tracking-widest">
                       <span style={{ color: "var(--t-quat)" }}>{label}</span>
@@ -269,7 +269,7 @@ function CheckoutPage() {
                   ))}
                   <div className="pt-3 flex justify-between" style={{ borderTop: "1px solid var(--b-1)" }}>
                     <span className="font-sans text-sm font-semibold" style={{ color: "var(--t-sec)" }}>Total</span>
-                    <span className="font-mono text-sm font-bold" style={{ color: "var(--t-pri)" }}>${total.toFixed(2)}</span>
+                    <span className="font-mono text-sm font-bold" style={{ color: "var(--t-pri)" }}>₹{total.toLocaleString('en-IN')}</span>
                   </div>
                 </div>
               </div>

@@ -89,7 +89,7 @@ function AdminLayout() {
               <span className="text-eyebrow text-destructive font-bold uppercase">/ Security boundary breach</span>
               <h1 className="text-display text-4xl md:text-5xl uppercase tracking-tight">Access Denied</h1>
               <p className="max-w-md mx-auto text-xs text-ink/60 font-mono leading-relaxed mt-2 uppercase">
-                The requesting account (<span className="text-ink font-bold">{user?.email}</span>) does not possess the `"admin"` role claims required to access the DRIP AI control panel.
+                The requesting account (<span className="text-ink font-bold">{user?.email}</span>) does not possess the `"admin"` role claims required to access the Fashion Store control panel.
               </p>
             </div>
 
@@ -144,7 +144,7 @@ function AdminLayout() {
         <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-6">
           <div className="flex items-center gap-4">
             <Link to="/" className="flex items-center gap-1.5 font-display text-xl tracking-tight">
-              <span>DRIP</span>
+              <span>Fashion Store</span>
               <span className="rounded-sm bg-acid px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-ink">
                 ATELIER
               </span>

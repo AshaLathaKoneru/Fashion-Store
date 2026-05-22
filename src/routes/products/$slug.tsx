@@ -106,10 +106,10 @@ function ProductDetail() {
             <span className="text-eyebrow text-ink/60">/ {product.categories?.name}</span>
             <h1 className="text-display mt-3 text-5xl md:text-6xl">{product.name}</h1>
             <div className="mt-3 flex items-baseline gap-3">
-              <p className="font-mono text-2xl">${product.price}</p>
+              <p className="font-mono text-2xl">₹{(product.price * 84).toLocaleString('en-IN')}</p>
               {product.compare_at_price && (
                 <p className="font-mono text-base text-ink/40 line-through">
-                  ${product.compare_at_price}
+                  ₹{(product.compare_at_price * 84).toLocaleString('en-IN')}
                 </p>
               )}
               <span className="font-mono text-[10px] uppercase tracking-widest text-ink/50">
@@ -199,7 +199,7 @@ function ProductDetail() {
             </div>
 
             <div className="mt-8 grid grid-cols-2 gap-4 border-t border-ink/15 pt-6 font-mono text-[10px] uppercase tracking-widest text-ink/60">
-              <span className="flex items-center gap-2"><Truck className="h-3.5 w-3.5" /> Free shipping over $150</span>
+              <span className="flex items-center gap-2"><Truck className="h-3.5 w-3.5" /> Free shipping over ₹4,999</span>
               <span className="flex items-center gap-2"><Undo2 className="h-3.5 w-3.5" /> Free 30-day returns</span>
             </div>
           </div>

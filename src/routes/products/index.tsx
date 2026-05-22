@@ -9,7 +9,7 @@ import { productImage } from "@/lib/product-images";
 export const Route = createFileRoute("/products/")({
   head: () => ({
     meta: [
-      { title: "Shop — DRIP AI" },
+      { title: "Shop — Fashion Store" },
       { name: "description", content: "AI-curated streetwear. Browse hoodies, denim, footwear, accessories." },
     ],
   }),
@@ -140,10 +140,10 @@ function ProductsPage() {
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="font-display text-xl leading-tight">{p.name}</h3>
                       <div className="text-right">
-                        <p className="font-mono text-sm">${p.price}</p>
+                        <p className="font-mono text-sm">₹{(p.price * 84).toLocaleString('en-IN')}</p>
                         {p.compare_at_price && (
                           <p className="font-mono text-[10px] text-ink/40 line-through">
-                            ${p.compare_at_price}
+                            ₹{(p.compare_at_price * 84).toLocaleString('en-IN')}
                           </p>
                         )}
                       </div>

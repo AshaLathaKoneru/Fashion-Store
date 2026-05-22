@@ -28,12 +28,12 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "DRIP AI — The Intelligent Wardrobe" },
+      { title: "Fashion Store — The Intelligent Wardrobe" },
       {
         name: "description",
         content: "AI-curated fashion. Personal stylist, smart fit, editorial drops.",
       },
-      { property: "og:title", content: "DRIP AI — The Intelligent Wardrobe" },
+      { property: "og:title", content: "Fashion Store — The Intelligent Wardrobe" },
       { property: "og:description", content: "AI-curated fashion. Personal stylist, smart fit, editorial drops." },
     ],
   }),
@@ -78,7 +78,7 @@ function Index() {
 
   // Wishlist state initializer
   useEffect(() => {
-    const saved = localStorage.getItem("drip_wishlist");
+    const saved = localStorage.getItem("fashion_wishlist");
     if (saved) {
       try { setWishlist(JSON.parse(saved)); } catch (e) { console.error(e); }
     }
@@ -94,7 +94,7 @@ function Index() {
       updated = [...wishlist, slug];
     }
     setWishlist(updated);
-    localStorage.setItem("drip_wishlist", JSON.stringify(updated));
+    localStorage.setItem("fashion_wishlist", JSON.stringify(updated));
   };
 
   // Supabase live products query
@@ -126,8 +126,8 @@ function Index() {
       id: "c472a583-ef1f-4e90-9389-042a138ac5c6",
       slug: "acid-static-hoodie",
       name: "Acid Static Hoodie",
-      price: 148,
-      compareAtPrice: 180,
+      price: 12499,
+      compareAtPrice: 14999,
       category: "Tops",
       primaryImage: productHoodie,
       gallery: [productHoodie, flatlay, heroModel],
@@ -145,7 +145,7 @@ function Index() {
       id: "f2ef0051-3e43-47a5-87b6-3d8353796020",
       slug: "blackout-bomber",
       name: "Blackout Bomber",
-      price: 425,
+      price: 34999,
       category: "Outerwear",
       primaryImage: productBomber,
       gallery: [productBomber, flatlay, heroModel],
@@ -163,7 +163,7 @@ function Index() {
       id: "0e957d2c-4800-45ee-a324-5836cff506c9",
       slug: "field-cargo-pant",
       name: "Field Cargo Pant",
-      price: 198,
+      price: 16499,
       category: "Bottoms",
       primaryImage: productCargo,
       gallery: [productCargo, flatlay],
@@ -181,8 +181,8 @@ function Index() {
       id: "e61e85f6-254a-484f-8b37-dcf69910cfbb",
       slug: "void-runner",
       name: "Void Runner Sneaker",
-      price: 220,
-      compareAtPrice: 260,
+      price: 18499,
+      compareAtPrice: 21999,
       category: "Footwear",
       primaryImage: productSneakers,
       gallery: [productSneakers, flatlay],
@@ -200,7 +200,7 @@ function Index() {
       id: "b7e6c22e-b037-4cba-a844-2a1c3b393bfc",
       slug: "pleat-mini",
       name: "Pleated Wool Mini",
-      price: 89,
+      price: 7499,
       category: "Bottoms",
       primaryImage: productSkirt,
       gallery: [productSkirt, flatlay],
@@ -218,7 +218,7 @@ function Index() {
       id: "chrome-baguette",
       slug: "chrome-baguette",
       name: "Chrome Baguette Bag",
-      price: 240,
+      price: 19999,
       category: "Bags",
       primaryImage: productBag,
       gallery: [productBag, flatlay],
@@ -236,7 +236,7 @@ function Index() {
       id: "rib-tank",
       slug: "rib-tank",
       name: "Essential Rib Tank",
-      price: 65,
+      price: 5499,
       category: "Tops",
       primaryImage: productTank,
       gallery: [productTank, flatlay],
@@ -248,13 +248,13 @@ function Index() {
       material: "95% Organic Ribbed Cotton, 5% Elastane.",
       fit: "Fitted stretch design. Deep scoop neck and athletic racerback curvature.",
       description: "The foundation of any curated outfit. Crafted from premium long-staple organic cotton yarn, offering a rich weight that is neither shear nor thin.",
-      shipping: "In stock. Free shipping over $150."
+      shipping: "In stock. Free shipping over ₹4,999."
     },
     {
       id: "null-shield-shades",
       slug: "null-shield-shades",
       name: "Null Shield Shades",
-      price: 120,
+      price: 9999,
       category: "Accessories",
       primaryImage: productSunglasses,
       gallery: [productSunglasses, flatlay],
@@ -273,7 +273,7 @@ function Index() {
       id: "selvedge-denim",
       slug: "selvedge-denim",
       name: "Raw Selvedge Denim",
-      price: 210,
+      price: 17499,
       category: "Bottoms",
       primaryImage: productCargo, // Fallback high quality
       gallery: [productCargo, flatlay],
@@ -291,8 +291,8 @@ function Index() {
       id: "cashmere-knit",
       slug: "cashmere-knit",
       name: "Grade-A Cashmere Knit",
-      price: 290,
-      compareAtPrice: 340,
+      price: 23999,
+      compareAtPrice: 28999,
       category: "Tops",
       primaryImage: heroModel, // Fallback high quality
       gallery: [heroModel, flatlay],
@@ -310,7 +310,7 @@ function Index() {
       id: "weekend-tote",
       slug: "weekend-tote",
       name: "Slouchy Weekend Tote",
-      price: 180,
+      price: 14999,
       category: "Bags",
       primaryImage: productBag, // Fallback
       gallery: [productBag, flatlay],
@@ -328,7 +328,7 @@ function Index() {
       id: "wool-scarf",
       slug: "wool-scarf",
       name: "Static Wool Scarf",
-      price: 75,
+      price: 6499,
       category: "Accessories",
       primaryImage: flatlay, // Fallback
       gallery: [flatlay, heroModel],
@@ -341,6 +341,81 @@ function Index() {
       fit: "Extra-long rectangular cut with heavy hand-twisted raw fringe trim.",
       description: "Thick, textured insulating wrap featuring a beautiful pixelated static noise grid. Crafted to inject visual dimension into clean monochrome outerwear.",
       shipping: "In stock. Normal shipping (3-5 business days)."
+
+    },
+    {
+      id: "banarasi-saree",
+      slug: "banarasi-saree",
+      name: "Silk Blend Banarasi Saree",
+      price: 18999,
+      category: "Womens",
+      primaryImage: heroModel,
+      gallery: [heroModel, flatlay],
+      colors: ["Emerald Green", "Ruby Red", "Royal Blue"],
+      sizes: ["OS"],
+      rating: 4.9,
+      reviewCount: 154,
+      isTrending: true,
+      material: "Premium Silk Blend with Zari woven motifs.",
+      fit: "Traditional drape with unstitched blouse piece.",
+      description: "A breathtaking Banarasi saree featuring intricate golden zari work. Perfect for festive occasions and weddings.",
+      shipping: "In stock. Ships next business day."
+    },
+    {
+      id: "embroidered-kurta",
+      slug: "embroidered-kurta",
+      name: "Embroidered Kurta Set",
+      price: 4499,
+      compareAtPrice: 5999,
+      category: "Mens",
+      primaryImage: heroModel,
+      gallery: [heroModel, flatlay],
+      colors: ["Ivory White", "Mustard Yellow"],
+      sizes: ["S", "M", "L", "XL"],
+      rating: 4.7,
+      reviewCount: 89,
+      isTrending: true,
+      material: "100% Cotton Viscose blend with thread embroidery.",
+      fit: "Regular fit, knee-length kurta with matching churidar.",
+      description: "A comfortable and stylish kurta set featuring subtle thread embroidery on the placket and collar.",
+      shipping: "In stock. Normal shipping (3-5 business days)."
+    },
+    {
+      id: "raw-silk-sherwani",
+      slug: "raw-silk-sherwani",
+      name: "Raw Silk Sherwani",
+      price: 24999,
+      category: "Mens",
+      primaryImage: heroModel,
+      gallery: [heroModel, flatlay],
+      colors: ["Dusty Rose", "Champagne Gold"],
+      sizes: ["38", "40", "42", "44"],
+      rating: 4.9,
+      reviewCount: 42,
+      isTrending: true,
+      material: "Premium Raw Silk with hand-stitched zardozi work.",
+      fit: "Tailored structured fit with padded shoulders.",
+      description: "An exquisite groom's sherwani featuring intricate zardozi embroidery and a rich raw silk texture.",
+      shipping: "Made to order. Ships in 14 days."
+    },
+    {
+      id: "festive-lehenga",
+      slug: "festive-lehenga",
+      name: "Festive Lehenga",
+      price: 32999,
+      compareAtPrice: 39999,
+      category: "Womens",
+      primaryImage: heroModel,
+      gallery: [heroModel, flatlay],
+      colors: ["Blush Pink", "Mint Green"],
+      sizes: ["XS", "S", "M", "L"],
+      rating: 4.8,
+      reviewCount: 112,
+      isTrending: true,
+      material: "Net and Georgette with heavy sequin and thread work. Silk lining.",
+      fit: "Voluminous flared skirt with a fitted crop top blouse.",
+      description: "A stunning festive lehenga set that sparkles with every movement. Complete with a matching sheer dupatta.",
+      shipping: "In stock. Free 2-day delivery."
     }
   ];
 
@@ -420,14 +495,14 @@ function Index() {
   const [chatMessages, setChatMessages] = useState<Array<{ sender: "user" | "stylist"; text: string; products?: RichProduct[] }>>([
     {
       sender: "stylist",
-      text: "Welcome to DRIP AI Wardrobe Intelligence. Choose a prompt chip below or tell me your aesthetic target, and I will engineer the perfect fit."
+      text: "Welcome to Fashion Store Wardrobe Intelligence. Choose a prompt chip below or tell me your aesthetic target, and I will engineer the perfect fit."
     }
   ]);
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
   const stylistPrompts = [
-    { label: "Style the Blackout Bomber", query: "Bomber" },
+    { label: "Style a Festive Wedding Look", query: "Wedding" },
     { label: "Spring Monochrome Outfit", query: "Monochrome" },
     { label: "Streetwear look for rainy weather", query: "Streetwear" },
     { label: "Creative Professional look", query: "Professional" }
@@ -437,7 +512,7 @@ function Index() {
     if (isTyping) return;
     
     // Add user message
-    const userMsg = query === "Bomber" ? "How should I style the Blackout Bomber?" 
+    const userMsg = query === "Wedding" ? "How should I style an outfit for a modern Indian wedding?" 
                   : query === "Monochrome" ? "Design a premium spring monochrome look."
                   : query === "Streetwear" ? "Give me a textured soft streetwear capsule."
                   : "Help me assemble a look for a creative gallery opening.";
@@ -450,13 +525,13 @@ function Index() {
       let reply = "";
       let recommended: RichProduct[] = [];
 
-      if (query === "Bomber") {
-        reply = "Look 014 — Refined Industrialism. The Blackout Bomber is engineered with broad shoulders and a cropped waist. To balance this volume, pair it with the high-gauge Essential Rib Tank as your structural base layer and contrast the matte lambskin leather against the heavy ripstop texture of the Washed Olive Field Cargo Pant. Finish the look with the structural Void Runner Sneaker in Bone Cream for a sophisticated silhouette.";
+      if (query === "Wedding") {
+        reply = "Look 014 — Modern Indian Wedding. For a premium festive aesthetic, I recommend the Silk Blend Banarasi Saree for womenswear, featuring intricate zari motifs. For menswear, the Raw Silk Sherwani in Champagne Gold creates a commanding, tailored silhouette. Pair these with minimal accessories to let the textures speak.";
         recommended = [
-          products.find(p => p.slug === "blackout-bomber")!,
-          products.find(p => p.slug === "rib-tank")!,
-          products.find(p => p.slug === "field-cargo-pant")!,
-          products.find(p => p.slug === "void-runner")!
+          products.find(p => p.slug === "banarasi-saree")!,
+          products.find(p => p.slug === "raw-silk-sherwani")!,
+          products.find(p => p.slug === "festive-lehenga")!,
+          products.find(p => p.slug === "embroidered-kurta")!
         ].filter(Boolean) as RichProduct[];
       } else if (query === "Monochrome") {
         reply = "Curating Capsule: Bone & Ink. High contrast monochrome represents the peak of modern minimalism. Start with the Grade-A Cashmere Knit in Warm Sand to establish soft texture, paired with the Razor knife-pleated Pleat Mini or structural Raw Selvedge Denim in Washed Charcoal. Top it off with the Chrome Baguette Bag and the bio-acetate Null Shield Shades to introduce metallic highlights.";
@@ -535,7 +610,7 @@ function Index() {
               </h1>
 
               <p className="max-w-md text-sm md:text-base leading-relaxed text-[var(--t-ter)]">
-                DRIP AI weaves real textiles, custom drop-shoulder tailoring, and premium luxury textures through organic fit algorithms. Curated drops generated for your body profile.
+                Fashion Store weaves real textiles, custom drop-shoulder tailoring, and premium luxury textures through organic fit algorithms. Curated drops generated for your body profile.
               </p>
 
               <div className="flex flex-wrap items-center gap-3">
@@ -699,7 +774,7 @@ function Index() {
           <p className="text-eyebrow mb-2">/ Discover your profile</p>
           <h2 className="text-display text-4xl md:text-6xl">Shop by Aesthetic</h2>
           <div className="flex flex-wrap justify-center gap-2 mt-8">
-            {["Minimal", "Streetwear", "Quiet Luxury", "Monochrome", "Creative Professional"].map((aes) => (
+            {["Festive Indian", "Streetwear", "Quiet Luxury", "Monochrome", "Creative Professional"].map((aes) => (
               <button
                 key={aes}
                 onClick={() => setSelectedAesthetic(aes)}
@@ -715,7 +790,7 @@ function Index() {
         <div className="mx-auto max-w-[1440px] px-6 lg:px-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {products
             .filter((p) => {
-              if (selectedAesthetic === "Minimal") return ["tops", "bottoms", "accessories"].includes(p.category.toLowerCase());
+              if (selectedAesthetic === "Festive Indian") return ["womens", "mens", "accessories"].includes(p.category.toLowerCase()) || p.name.includes("Saree") || p.name.includes("Kurta") || p.name.includes("Sherwani") || p.name.includes("Lehenga");
               if (selectedAesthetic === "Streetwear") return ["tops", "bottoms", "footwear"].includes(p.category.toLowerCase());
               if (selectedAesthetic === "Quiet Luxury") return ["outerwear", "bags", "tops"].includes(p.category.toLowerCase()) && p.price > 150;
               if (selectedAesthetic === "Monochrome") return p.colors.some(c => c.toLowerCase().includes("black") || c.toLowerCase().includes("white") || c.toLowerCase().includes("charcoal") || c.toLowerCase().includes("noir"));
@@ -752,7 +827,7 @@ function Index() {
                     <h3 className="font-display text-xl text-[var(--t-pri)] mt-1">{p.name}</h3>
                   </div>
                   <div className="text-right">
-                    <p className="font-mono text-sm text-[var(--t-pri)]">${p.price}</p>
+                    <p className="font-mono text-sm text-[var(--t-pri)]">₹{p.price.toLocaleString('en-IN')}</p>
                     <button 
                       onClick={(e) => handleQuickAdd(p, e)}
                       className="mt-2 text-[10px] font-mono uppercase tracking-widest bg-[var(--s-input)] hover:bg-[var(--s-input-hover)] text-[var(--t-sec)] border border-[var(--b-1)] hover:border-[var(--b-2)] px-3 py-1 rounded-full transition-all cursor-pointer"
@@ -849,9 +924,9 @@ function Index() {
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="font-display text-lg text-[var(--t-pri)] leading-tight">{p.name}</h3>
                   <div className="text-right">
-                    <p className="font-mono text-xs text-[var(--t-pri)] font-semibold">${p.price}</p>
+                    <p className="font-mono text-xs text-[var(--t-pri)] font-semibold">₹{p.price.toLocaleString('en-IN')}</p>
                     {p.compareAtPrice && (
-                      <p className="font-mono text-[9px] text-[var(--t-quat)] line-through">${p.compareAtPrice}</p>
+                      <p className="font-mono text-[9px] text-[var(--t-quat)] line-through">₹{p.compareAtPrice.toLocaleString('en-IN')}</p>
                     )}
                   </div>
                 </div>
@@ -901,9 +976,9 @@ function Index() {
             
             <div className="space-y-2 border-t border-[var(--b-1)] pt-5">
               {[
-                { name: "Acid Static Hoodie", price: "$148", slug: "acid-static-hoodie" },
-                { name: "Field Cargo Pant", price: "$198", slug: "field-cargo-pant" },
-                { name: "Void Runner Sneaker", price: "$220", slug: "void-runner" }
+                { name: "Acid Static Hoodie", price: "₹12,499", slug: "acid-static-hoodie" },
+                { name: "Field Cargo Pant", price: "₹16,499", slug: "field-cargo-pant" },
+                { name: "Void Runner Sneaker", price: "₹18,499", slug: "void-runner" }
               ].map((lookItem, index) => (
                 <div 
                   key={index} 
@@ -946,9 +1021,9 @@ function Index() {
             
             <div className="space-y-2 border-t border-[var(--b-1)] pt-5">
               {[
-                { name: "Grade-A Cashmere Knit", price: "$290", slug: "cashmere-knit" },
-                { name: "Chrome Baguette Bag", price: "$240", slug: "chrome-baguette" },
-                { name: "Null Shield Shades", price: "$120", slug: "null-shield-shades" }
+                { name: "Grade-A Cashmere Knit", price: "₹23,999", slug: "cashmere-knit" },
+                { name: "Chrome Baguette Bag", price: "₹19,999", slug: "chrome-baguette" },
+                { name: "Null Shield Shades", price: "₹9,999", slug: "null-shield-shades" }
               ].map((lookItem, index) => (
                 <div 
                   key={index} 
@@ -1010,7 +1085,7 @@ function Index() {
                     <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-[var(--s-2)]" />
                   </div>
                   <div>
-                    <h4 className="font-sans text-xs font-bold text-[var(--t-pri)]">DRIP Stylist v4.2</h4>
+                    <h4 className="font-sans text-xs font-bold text-[var(--t-pri)]">Fashion Store Stylist v4.2</h4>
                     <p className="font-mono text-[8px] uppercase tracking-widest text-emerald-500 font-bold mt-0.5">Online · Adaptive Engine</p>
                   </div>
                 </div>
@@ -1049,7 +1124,7 @@ function Index() {
                             />
                             <div className="min-w-0">
                               <h5 className="font-display text-xs text-[var(--t-pri)] truncate">{p.name}</h5>
-                              <p className="font-mono text-[9px] text-[var(--t-quat)] mt-0.5">${p.price}</p>
+                              <p className="font-mono text-[9px] text-[var(--t-quat)] mt-0.5">₹{p.price.toLocaleString('en-IN')}</p>
                             </div>
                           </div>
                         ))}
@@ -1114,7 +1189,7 @@ function Index() {
                 </div>
                 <div>
                   <h4 className="font-sans text-xs font-bold text-[var(--t-pri)]">Your Aesthetic Profile</h4>
-                  <p className="font-mono text-[9px] uppercase tracking-widest text-[var(--t-ter)] mt-0.5">ID: DRIP_BETA_2431</p>
+                  <p className="font-mono text-[9px] uppercase tracking-widest text-[var(--t-ter)] mt-0.5">ID: FS_BETA_2431</p>
                 </div>
               </div>
 
@@ -1170,7 +1245,7 @@ function Index() {
                         <span className="font-mono text-[8px] uppercase tracking-widest text-[var(--t-quat)]">{p.category}</span>
                         <h4 className="font-display text-base text-[var(--t-pri)] truncate mt-0.5">{p.name}</h4>
                         <div className="flex justify-between items-center mt-3">
-                          <span className="font-mono text-xs text-[var(--t-sec)] font-bold">${p.price}</span>
+                          <span className="font-mono text-xs text-[var(--t-sec)] font-bold">₹{p.price.toLocaleString('en-IN')}</span>
                           <span className="font-mono text-[8px] uppercase tracking-widest text-[var(--t-quat)] group-hover:text-[var(--t-pri)] transition-colors">Quick view →</span>
                         </div>
                       </div>
@@ -1454,7 +1529,7 @@ function Index() {
                   {activeDrawerProduct.category} · In Stock
                 </span>
                 <h3 className="font-display text-3xl text-[var(--t-pri)] mt-2">{activeDrawerProduct.name}</h3>
-                <p className="font-mono text-xl text-[var(--t-pri)] font-bold mt-2">${activeDrawerProduct.price}</p>
+                <p className="font-mono text-xl text-[var(--t-pri)] font-bold mt-2">₹{activeDrawerProduct.price.toLocaleString('en-IN')}</p>
               </div>
 
               <p className="text-xs text-[var(--t-sec)] leading-relaxed">

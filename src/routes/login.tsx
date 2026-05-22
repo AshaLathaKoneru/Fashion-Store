@@ -14,7 +14,7 @@ export const Route = createFileRoute("/login")({
     const { data } = await supabase.auth.getSession();
     if (data.session) throw redirect({ to: (search.redirect as "/") ?? "/" });
   },
-  head: () => ({ meta: [{ title: "Sign in — DRIP AI" }] }),
+  head: () => ({ meta: [{ title: "Sign in — Fashion Store" }] }),
   component: LoginPage,
 });
 
@@ -166,7 +166,7 @@ function LoginPage() {
             </Button>
 
             <p className="mt-8 text-center font-mono text-[10px] uppercase tracking-widest text-ink/50">
-              <Link to="/" className="hover:text-ink">← Back to drip ai</Link>
+              <Link to="/" className="hover:text-ink">← Back to Fashion Store</Link>
             </p>
           </div>
         </div>

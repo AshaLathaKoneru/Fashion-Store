@@ -8,7 +8,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { ShoppingBag, Truck, Package, CheckCircle2, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/orders")({
-  head: () => ({ meta: [{ title: "Your Orders — DRIP AI" }] }),
+  head: () => ({ meta: [{ title: "Your Orders — Fashion Store" }] }),
   component: OrdersPage,
 });
 
@@ -44,7 +44,7 @@ function OrdersPage() {
 
   useEffect(() => {
     setIsMounted(true);
-    const savedOrders = localStorage.getItem("drip_orders");
+    const savedOrders = localStorage.getItem("fashion_orders");
     if (savedOrders) {
       try {
         setOrders(JSON.parse(savedOrders));
@@ -96,7 +96,7 @@ function OrdersPage() {
                       </div>
                       <div className="space-y-1">
                         <p className="font-mono text-[10px] uppercase tracking-widest text-ink/50">Total Paid</p>
-                        <p className="font-mono text-sm font-bold">${order.total.toFixed(2)}</p>
+                        <p className="font-mono text-sm font-bold">₹{order.total.toLocaleString('en-IN')}</p>
                       </div>
                       <div className="flex items-center gap-2 border-2 border-ink bg-acid px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink">
                         <Truck className="h-3.5 w-3.5" /> {order.status}
@@ -139,7 +139,7 @@ function OrdersPage() {
                               Quantity: {item.quantity} · Size: {item.size ?? "N/A"} · Color: {item.color ?? "N/A"}
                             </p>
                           </div>
-                          <p className="font-mono text-xs font-semibold">${(item.price * item.quantity).toFixed(2)}</p>
+                          <p className="font-mono text-xs font-semibold">₹{(item.price * item.quantity).toLocaleString('en-IN')}</p>
                         </div>
                       ))}
                     </div>

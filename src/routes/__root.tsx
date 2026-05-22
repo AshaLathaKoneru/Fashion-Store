@@ -78,10 +78,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "DRIP AI — Smart Wardrobe & AI Stylist" },
+      { title: "Fashion Store — Smart Wardrobe & AI Stylist" },
       { name: "description", content: "A premium AI-powered Fashion E-Commerce platform for personal styling and custom drop memory." },
-      { name: "author", content: "DRIP AI" },
-      { property: "og:title", content: "DRIP AI — Smart Wardrobe" },
+      { name: "author", content: "Fashion Store" },
+      { property: "og:title", content: "Fashion Store — Smart Wardrobe" },
       { property: "og:description", content: "A premium AI-powered Fashion E-Commerce platform for personal styling and custom drop memory." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

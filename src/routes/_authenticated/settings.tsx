@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { Sparkles, Save, ShieldAlert } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/settings")({
-  head: () => ({ meta: [{ title: "Fit & Style Profile — DRIP AI" }] }),
+  head: () => ({ meta: [{ title: "Fit & Style Profile — Fashion Store" }] }),
   component: SettingsPage,
 });
 

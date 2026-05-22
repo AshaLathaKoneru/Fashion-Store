@@ -12,8 +12,8 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/search")({
   head: () => ({
     meta: [
-      { title: "Vibe Search — DRIP AI" },
-      { name: "description", content: "Semantic vibe search across DRIP AI drops." },
+      { title: "Vibe Search — Fashion Store" },
+      { name: "description", content: "Semantic vibe search across Fashion Store drops." },
     ],
   }),
   component: SearchPage,
@@ -204,7 +204,7 @@ function ProductCard({ product: p, onAddToCart }: { product: any; onAddToCart: (
           <Link to="/products/$slug" params={{ slug: p.slug }}>
             <p className="text-[13px] font-medium truncate transition-colors" style={{ color: "var(--t-sec)" }}>{p.name}</p>
           </Link>
-          <p className="font-mono text-[11px] mt-0.5" style={{ color: "var(--t-quat)" }}>${p.price.toFixed(2)}</p>
+          <p className="font-mono text-[11px] mt-0.5" style={{ color: "var(--t-quat)" }}>₹{(p.price * 84).toLocaleString('en-IN')}</p>
         </div>
         <button
           onClick={onAddToCart}

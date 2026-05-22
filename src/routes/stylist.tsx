@@ -12,8 +12,8 @@ import { Sparkles, Send, ShoppingBag, RefreshCw } from "lucide-react";
 export const Route = createFileRoute("/stylist")({
   head: () => ({
     meta: [
-      { title: "AI Stylist — DRIP AI" },
-      { name: "description", content: "Chat with the DRIP AI styling algorithm for personalized outfit curation." },
+      { title: "AI Stylist — Fashion Store" },
+      { name: "description", content: "Chat with the Fashion Store styling algorithm for personalized outfit curation." },
     ],
   }),
   component: StylistPage,
@@ -131,7 +131,7 @@ function StylistPage() {
                 <span className="w-2.5 h-2.5 rounded-full" style={{ background: "var(--s-3)" }} />
                 <span className="w-2.5 h-2.5 rounded-full" style={{ background: "color-mix(in srgb, var(--acid) 30%, transparent)" }} />
               </div>
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em]" style={{ color: "var(--t-quint)" }}>DRIP-STYLING-CORE v3.8</span>
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em]" style={{ color: "var(--t-quint)" }}>FS-STYLING-CORE v3.8</span>
             </div>
             <button
               onClick={() => setMessages([{ id: "reset", sender: "stylist", text: "Styling engine restarted. Tell me what you need.", timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) }])}
@@ -183,7 +183,7 @@ function StylistPage() {
                               </div>
                               <div className="p-2">
                                 <p className="text-[11px] truncate leading-tight" style={{ color: "var(--t-ter)" }}>{p.name}</p>
-                                <p className="font-mono text-[9px] mt-0.5" style={{ color: "var(--t-quat)" }}>${p.price}</p>
+                                <p className="font-mono text-[9px] mt-0.5" style={{ color: "var(--t-quat)" }}>₹{(p.price * 84).toLocaleString('en-IN')}</p>
                               </div>
                             </Link>
                           ))}

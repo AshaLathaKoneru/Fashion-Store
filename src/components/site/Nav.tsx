@@ -81,10 +81,10 @@ export function Nav() {
 
             <Link to="/" className="flex items-center gap-2">
               <span className="font-display text-[1.4rem] font-semibold tracking-tight leading-none" style={{ letterSpacing: "-0.03em", color: "var(--t-pri)" }}>
-                DRIP
+                Fashion
               </span>
               <span className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] leading-none" style={{ color: "var(--acid)" }}>
-                AI
+                Store
               </span>
             </Link>
           </div>
@@ -217,7 +217,7 @@ export function Nav() {
           >
             <div className="flex items-center justify-between mb-10">
               <span className="font-display text-2xl" style={{ color: "var(--t-pri)" }}>
-                DRIP <span className="font-mono text-xs tracking-widest" style={{ color: "var(--acid)" }}>AI</span>
+                Fashion <span className="font-mono text-xs tracking-widest" style={{ color: "var(--acid)" }}>Store</span>
               </span>
               <button
                 onClick={() => setMobileMenuOpen(false)}

@@ -9,10 +9,10 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <span className="font-display text-3xl font-semibold leading-none" style={{ letterSpacing: "-0.03em", color: "var(--t-pri)" }}>
-                DRIP
+                Fashion
               </span>
               <span className="font-mono text-[9px] font-bold uppercase tracking-[0.2em]" style={{ color: "var(--acid)" }}>
-                AI
+                Store
               </span>
             </div>
             <p className="max-w-xs text-[13px] leading-relaxed" style={{ color: "var(--t-ter)" }}>
@@ -47,7 +47,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 pt-6 md:flex-row md:items-center" style={{ borderTop: "1px solid var(--b-1)" }}>
-          <p className="font-mono text-[9px] uppercase tracking-[0.18em]" style={{ color: "var(--t-quint)" }}>© 2026 DRIP AI / All rights reserved</p>
+          <p className="font-mono text-[9px] uppercase tracking-[0.18em]" style={{ color: "var(--t-quint)" }}>© 2026 Fashion Store / All rights reserved</p>
           <p className="font-mono text-[9px] uppercase tracking-[0.18em]" style={{ color: "var(--t-quint)" }}>Made with taste & tensors</p>
         </div>
       </div>

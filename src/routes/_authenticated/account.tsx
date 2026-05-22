@@ -10,7 +10,7 @@ import { productImage } from "@/lib/product-images";
 import { Heart } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/account")({
-  head: () => ({ meta: [{ title: "Account — DRIP AI" }] }),
+  head: () => ({ meta: [{ title: "Account — Fashion Store" }] }),
   component: AccountPage,
 });
 
@@ -70,7 +70,7 @@ function AccountPage() {
                       </div>
                       <div className="flex items-center justify-between border-t-2 border-ink p-4">
                         <span className="font-display text-lg">{p.name}</span>
-                        <span className="font-mono text-xs">${p.price}</span>
+                        <span className="font-mono text-xs">₹{(p.price * 84).toLocaleString('en-IN')}</span>
                       </div>
                     </Link>
                   );

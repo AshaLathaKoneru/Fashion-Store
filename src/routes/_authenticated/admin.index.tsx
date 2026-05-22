@@ -27,7 +27,7 @@ import {
 import { productImage } from "@/lib/product-images";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
-  head: () => ({ meta: [{ title: "Atelier Control — DRIP AI" }] }),
+  head: () => ({ meta: [{ title: "Atelier Control — Fashion Store" }] }),
   component: AdminDashboardPage,
 });
 
@@ -260,7 +260,7 @@ function AdminDashboardPage() {
       {/* ── Stats Grid ─────────────────────────────────── */}
       <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
         {[
-          { label: "Total Revenue", val: "$42,810", inc: "+18.2%", icon: DollarSign, positive: true },
+          { label: "Total Revenue", val: "₹35,53,230", inc: "+18.2%", icon: DollarSign, positive: true },
           { label: "Match Rate", val: "94.2%", inc: "+2.4%", icon: Sparkles, positive: true },
           { label: "Orders", val: "394", inc: "+12.4%", icon: TrendingUp, positive: true },
           { label: "Products", val: products.length.toString(), inc: "Live", icon: FolderOpen, positive: true },
@@ -427,9 +427,9 @@ function AdminDashboardPage() {
                       </span>
                     </td>
                     <td className="px-5 py-3.5 text-right">
-                      <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--t-sec)" }}>${p.price.toFixed(2)}</p>
+                      <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--t-sec)" }}>₹{(p.price * 84).toLocaleString('en-IN')}</p>
                       {p.compare_at_price && (
-                        <p className="font-mono text-[9px] line-through mt-0.5" style={{ color: "var(--t-quint)" }}>${p.compare_at_price.toFixed(2)}</p>
+                        <p className="font-mono text-[9px] line-through mt-0.5" style={{ color: "var(--t-quint)" }}>₹{(p.compare_at_price * 84).toLocaleString('en-IN')}</p>
                       )}
                     </td>
                     <td className="px-5 py-3.5 text-center">

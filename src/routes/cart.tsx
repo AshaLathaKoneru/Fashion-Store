@@ -12,7 +12,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
-      { title: "Your Bag — DRIP AI" },
+      { title: "Your Bag — Fashion Store" },
       { name: "description", content: "Review items in your intelligent wardrobe cart." },
     ],
   }),
@@ -36,8 +36,8 @@ function CartPage() {
     e.preventDefault();
     if (!promoCode) return;
     const success = applyCoupon(promoCode);
-    if (success) { toast.success("DRIP20 applied — 20% off!"); setPromoCode(""); }
-    else toast.error("Invalid code. Try 'DRIP20' for 20% off.");
+    if (success) { toast.success("FESTIVE20 applied — 20% off!"); setPromoCode(""); }
+    else toast.error("Invalid code. Try 'FESTIVE20' for 20% off.");
   };
 
   return (
@@ -96,8 +96,8 @@ function CartPage() {
                         <button onClick={() => updateQuantity(item.id, item.size, item.color, item.quantity + 1)} className="flex items-center justify-center w-7 h-7 rounded-full transition-all" style={{ color: "var(--t-ter)", background: "none", border: "none", cursor: "pointer" }} aria-label="Increase"><Plus className="h-3 w-3" /></button>
                       </div>
                       <div className="text-right">
-                        <p className="font-mono text-sm font-semibold" style={{ color: "var(--t-sec)" }}>${(item.price * item.quantity).toFixed(2)}</p>
-                        {item.quantity > 1 && <p className="font-mono text-[9px]" style={{ color: "var(--t-quint)" }}>${item.price.toFixed(2)} ea</p>}
+                        <p className="font-mono text-sm font-semibold" style={{ color: "var(--t-sec)" }}>₹{(item.price * 84 * item.quantity).toLocaleString('en-IN')}</p>
+                        {item.quantity > 1 && <p className="font-mono text-[9px]" style={{ color: "var(--t-quint)" }}>₹{(item.price * 84).toLocaleString('en-IN')} ea</p>}
                       </div>
                     </div>
                   </div>
@@ -114,20 +114,20 @@ function CartPage() {
                 <h2 className="text-display text-2xl">Summary</h2>
                 <div className="space-y-3 pt-2" style={{ borderTop: "1px solid var(--b-1)" }}>
                   {[
-                    ["Subtotal", `$${subtotal.toFixed(2)}`],
-                    ...(coupon ? [["Discount", `-$${discountAmount.toFixed(2)}`]] : []),
-                    ["Shipping", shipping === 0 ? "FREE" : `$${shipping.toFixed(2)}`],
-                    ["Tax (8%)", `$${tax.toFixed(2)}`],
+                    ["Subtotal", `₹${subtotal.toLocaleString('en-IN')}`],
+                    ...(coupon ? [["Discount", `-₹${discountAmount.toLocaleString('en-IN')}`]] : []),
+                    ["Shipping", shipping === 0 ? "FREE" : `₹${shipping.toLocaleString('en-IN')}`],
+                    ["Tax (8%)", `₹${tax.toLocaleString('en-IN')}`],
                   ].map(([label, value]) => (
                     <div key={label} className="flex justify-between font-mono text-[11px] uppercase tracking-widest">
                       <span style={{ color: "var(--t-quat)" }}>{label}</span>
                       <span style={{ color: "var(--t-sec)" }}>{value}</span>
                     </div>
                   ))}
-                  {shipping > 0 && <p className="font-mono text-[9px]" style={{ color: "var(--t-quint)" }}>+${(150 - (subtotal - discountAmount)).toFixed(2)} for free shipping</p>}
+                  {shipping > 0 && <p className="font-mono text-[9px]" style={{ color: "var(--t-quint)" }}>+₹{(4999 - (subtotal - discountAmount)).toLocaleString('en-IN')} for free shipping</p>}
                   <div className="pt-3 flex justify-between" style={{ borderTop: "1px solid var(--b-1)" }}>
                     <span className="font-sans text-sm font-semibold" style={{ color: "var(--t-sec)" }}>Total</span>
-                    <span className="font-mono text-sm font-bold" style={{ color: "var(--t-pri)" }}>${total.toFixed(2)}</span>
+                    <span className="font-mono text-sm font-bold" style={{ color: "var(--t-pri)" }}>₹{total.toLocaleString('en-IN')}</span>
                   </div>
                 </div>
                 <Link to="/checkout" className="flex w-full items-center justify-center gap-2.5 rounded-full py-3.5 font-sans text-sm font-semibold transition-all hover:scale-[1.01]" style={{ background: "var(--ink)", color: "var(--s-base)", textDecoration: "none" }}>
@@ -146,9 +146,9 @@ function CartPage() {
                 ) : (
                   <form onSubmit={handleApplyPromo} className="flex gap-2">
                     <input
-                      type="text" placeholder="DRIP20" value={promoCode} onChange={(e) => setPromoCode(e.target.value)}
-                      className="flex-1 rounded-xl px-4 py-2.5 font-mono text-[11px] uppercase tracking-widest focus:outline-none focus:ring-1"
-                      style={{ background: "var(--s-input)", border: "1px solid var(--b-1)", color: "var(--t-sec)", ringColor: "var(--b-2)" }}
+                      type="text" placeholder="FESTIVE20" value={promoCode} onChange={(e) => setPromoCode(e.target.value)}
+                      className="flex-1 rounded-xl px-4 py-2.5 font-mono text-[11px] uppercase tracking-widest focus:outline-none focus:ring-1 focus:ring-[var(--b-2)]"
+                      style={{ background: "var(--s-input)", border: "1px solid var(--b-1)", color: "var(--t-sec)" }}
                     />
                     <button type="submit" className="rounded-xl px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest flex-shrink-0 transition-colors" style={{ background: "var(--acid)", color: "var(--acid-foreground)", border: "none", cursor: "pointer" }}>Apply</button>
                   </form>
@@ -173,7 +173,7 @@ function CartPage() {
                   </div>
                   <div className="p-4">
                     <p className="text-[13px] font-medium leading-tight truncate transition-colors" style={{ color: "var(--t-ter)" }}>{p.name}</p>
-                    <p className="font-mono text-[11px] mt-1" style={{ color: "var(--t-quat)" }}>${p.price}</p>
+                    <p className="font-mono text-[11px] mt-1" style={{ color: "var(--t-quat)" }}>₹{p.price.toLocaleString('en-IN')}</p>
                   </div>
                 </Link>
               ))}

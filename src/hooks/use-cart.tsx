@@ -42,7 +42,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Hydration safety: only read from localStorage once the component is mounted on the client
   useEffect(() => {
     setIsMounted(true);
-    const savedCart = localStorage.getItem("drip_cart");
+    const savedCart = localStorage.getItem("fashion_cart");
     if (savedCart) {
       try {
         setItems(JSON.parse(savedCart));
@@ -50,7 +50,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         console.error("Failed to parse cart", e);
       }
     }
-    const savedCoupon = localStorage.getItem("drip_coupon");
+    const savedCoupon = localStorage.getItem("fashion_coupon");
     if (savedCoupon) {
       try {
         setCoupon(JSON.parse(savedCoupon));
@@ -63,16 +63,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Save to localStorage whenever cart state changes
   useEffect(() => {
     if (isMounted) {
-      localStorage.setItem("drip_cart", JSON.stringify(items));
+      localStorage.setItem("fashion_cart", JSON.stringify(items));
     }
   }, [items, isMounted]);
 
   useEffect(() => {
     if (isMounted) {
       if (coupon) {
-        localStorage.setItem("drip_coupon", JSON.stringify(coupon));
+        localStorage.setItem("fashion_coupon", JSON.stringify(coupon));
       } else {
-        localStorage.removeItem("drip_coupon");
+        localStorage.removeItem("fashion_coupon");
       }
     }
   }, [coupon, isMounted]);
@@ -121,8 +121,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const applyCoupon = (code: string): boolean => {
     const cleanCode = code.trim().toUpperCase();
-    if (cleanCode === "DRIP20") {
-      setCoupon({ code: "DRIP20", discountPercent: 20 });
+    if (cleanCode === "FESTIVE20") {
+      setCoupon({ code: "FESTIVE20", discountPercent: 20 });
       return true;
     }
     return false;
@@ -132,14 +132,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setCoupon(null);
   };
 
-  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const subtotal = items.reduce((sum, item) => sum + item.price * 84 * item.quantity, 0);
   const discountAmount = coupon ? (subtotal * coupon.discountPercent) / 100 : 0;
   const taxableSubtotal = Math.max(0, subtotal - discountAmount);
 
-  // Free shipping over $150
-  const shipping = taxableSubtotal >= 150 || taxableSubtotal === 0 ? 0 : 15;
-  const tax = parseFloat((taxableSubtotal * 0.08).toFixed(2));
-  const total = parseFloat((taxableSubtotal + shipping + tax).toFixed(2));
+  // Free shipping over ₹4,999
+  const shipping = taxableSubtotal >= 4999 || taxableSubtotal === 0 ? 0 : 250;
+  const tax = Math.round(taxableSubtotal * 0.08);
+  const total = taxableSubtotal + shipping + tax;
 
   return (
     <CartContext.Provider
