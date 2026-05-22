@@ -3,6 +3,9 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsConfigPaths from "vite-tsconfig-paths";
+import { nitro } from "nitro/vite";
+
+const isVercel = Boolean(process.env.VERCEL);
 
 export default defineConfig(async ({ command, mode }) => {
   const plugins = [
@@ -22,13 +25,17 @@ export default defineConfig(async ({ command, mode }) => {
   ];
 
   if (command === "build") {
-    try {
-      const { cloudflare } = await import("@cloudflare/vite-plugin");
-      plugins.push(cloudflare({
-        viteEnvironment: { name: "ssr" }
-      }));
-    } catch (e) {
-      console.warn("Could not load @cloudflare/vite-plugin", e);
+    if (isVercel) {
+      plugins.push(nitro({ preset: "vercel" }));
+    } else {
+      try {
+        const { cloudflare } = await import("@cloudflare/vite-plugin");
+        plugins.push(cloudflare({
+          viteEnvironment: { name: "ssr" }
+        }));
+      } catch (e) {
+        console.warn("Could not load @cloudflare/vite-plugin", e);
+      }
     }
   }
 
